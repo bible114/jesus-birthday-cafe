@@ -348,6 +348,7 @@ a.game .lock{background:var(--red-l);color:#fff}
 .sheet form{width:100%;max-width:412px;max-height:92vh;overflow:auto;padding:26px 22px calc(22px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;animation:up .32s cubic-bezier(.2,.8,.2,1)}
 @keyframes up{from{transform:translateY(40px);opacity:.4}}
 .sheet h3{margin:0;font-family:var(--jua);font-weight:400;font-size:24px;color:var(--red);text-align:center}
+.sheet .hello{margin:0 0 12px;text-align:center;font-family:var(--jua);font-size:17px;color:var(--pine)}
 .sheet .sub{margin:6px 0 0;text-align:center;font-size:14px;color:var(--mute);word-break:keep-all}
 .field{display:block;margin-top:20px}
 .field > span{display:block;margin-bottom:8px;font-family:var(--jua);font-size:17px;color:var(--pine)}
@@ -625,6 +626,7 @@ a.game .lock{background:var(--red-l);color:#fff}
 <div class="sheet" id="guestSheet" hidden>
   <form id="guestForm" class="tex-paper" novalidate>
     <div id="guestBody">
+      <p class="hello" id="guestHello" hidden>예수님 생일축하 댓글을 적어주세요</p>
       <h3>생일 축하 한마디</h3>
       <p class="sub">예수님께 하고 싶은 말을 남겨 주세요. 이 페이지에 보여요.</p>
       <label class="field"><span>이름 <em>(별명도 좋아요)</em></span><input type="text" name="name" maxlength="20" autocomplete="nickname" required></label>
@@ -661,6 +663,8 @@ const PARKING  = [
 ];
 
 const $ = id => document.getElementById(id);
+/* 방명록 QR(12/03): 주소 끝 #guest 또는 ?guest=1 → 봉투 건너뛰고 축하 글 창을 바로 엶 */
+const GUEST = location.hash==="#guest" || new URLSearchParams(location.search).get("guest")==="1";
 const toast = t => { const e=$("toast"); e.textContent=t; e.hidden=false; clearTimeout(toast.t); toast.t=setTimeout(()=>e.hidden=true,2200); };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
@@ -716,7 +720,7 @@ function confetti(){
   try{ seen=sessionStorage.getItem("envSeen")==="1"; }catch(e){}
   const open=()=>{ if(env.classList.contains("open")) return; env.classList.add("open"); document.body.classList.remove("locked"); setTimeout(confetti,350);
     try{ sessionStorage.setItem("envSeen","1"); }catch(e){} setTimeout(()=>env.hidden=true,1700); };
-  if(seen || matchMedia("(prefers-reduced-motion: reduce)").matches){ env.hidden=true; document.body.classList.remove("locked"); return; }
+  if(GUEST || seen || matchMedia("(prefers-reduced-motion: reduce)").matches){ env.hidden=true; document.body.classList.remove("locked"); return; }
   env.addEventListener("click",open); env.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); open(); } });
 })();
 
@@ -861,6 +865,7 @@ Board.load();
   const close=s=>{ s.hidden=true; document.body.classList.remove("locked"); last&&last.focus(); };
   $("openRsvp").addEventListener("click",()=>open("rsvp"));
   $("openGuest").addEventListener("click",()=>open("guest"));
+  if(GUEST){ $("guestHello").hidden=false; $("guest").scrollIntoView({block:"start"}); open("guest"); }
   Object.values(sheets).forEach(s=>s.addEventListener("click",e=>{ if(e.target===s||e.target.closest("[data-close]")) close(s); }));
   addEventListener("keydown",e=>{ if(e.key==="Escape") Object.values(sheets).forEach(s=>{ if(!s.hidden) close(s); }); });
 
