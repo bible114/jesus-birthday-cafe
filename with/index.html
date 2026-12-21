@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>예수님 생일카페 · 청년부 친구 초청</title>
+<meta name="description" content="12월 24일(목) 오후 7:30~9:30 성서교회 1층 카페. 청년부 친구 초청, 몇 명이 오는지 알려 주세요.">
+<meta property="og:title" content="예수님 생일카페 · 청년부 친구 초청">
+<meta property="og:description" content="12월 24일(목) 오후 7:30 · 나 + 몇 명 오는지 알려 주세요">
+<meta property="og:image" content="https://bible114.github.io/jesus-birthday-cafe/assets/og.jpg">
+<link rel="icon" href="../assets/icon64.png">
+<link rel="apple-touch-icon" href="../assets/icon180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<style>
+@font-face{font-family:"JuaL";src:url("../assets/fonts/jua.woff2") format("woff2");font-display:swap}
+:root{--sage:#c1ceae;--sage-d:#a9bb95;--ink:#3d5a43;--pine:#284a32;--red:#89171c;--pink:#de8883;--mark:#f3b0ba;--paper:#faead5;--paper-l:#fdf6ea;--brown:#3b2a20;--mute:#7a6a5c;--line:#e6d3b4}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{min-height:100svh;background:var(--sage);color:var(--brown);font:17px/1.5 "Jua","JuaL","Apple SD Gothic Neo",sans-serif;display:flex;justify-content:center;padding:28px 16px 40px;
+ background-image:radial-gradient(rgba(255,255,255,.18) 1px,transparent 1.5px);background-size:7px 7px}
+main{width:100%;max-width:440px}
+.tag{position:relative;display:block;width:max-content;max-width:100%;margin:0 auto -14px;padding:10px 22px 14px;background:var(--mark);color:var(--red);font-size:19px;z-index:1;
+ clip-path:polygon(0 8%,6% 0,14% 7%,23% 1%,33% 6%,44% 0,55% 6%,66% 1%,77% 7%,88% 0,96% 6%,100% 2%,99% 92%,92% 100%,82% 94%,71% 100%,60% 94%,49% 100%,38% 95%,27% 100%,16% 94%,7% 100%,0 95%)}
+.card{position:relative;background:var(--paper-l);border-radius:6px;padding:34px 22px 26px;box-shadow:0 2px 0 var(--line),0 14px 30px rgba(40,74,50,.22)}
+.card::before{content:"";position:absolute;inset:8px;border:1.5px dashed var(--line);border-radius:4px;pointer-events:none}
+h1{margin:0;text-align:center;color:var(--pine);font-weight:400;font-size:clamp(30px,8.5vw,40px);line-height:1.1}
+h1 b{color:var(--red);font-weight:400}
+.when{margin:10px 0 22px;text-align:center;color:var(--mute);font-size:16px}
+label{display:block;margin:0 0 6px;color:var(--ink);font-size:18px}
+input[type=text]{width:100%;font:inherit;font-size:19px;padding:12px 14px;border:2px solid var(--sage-d);border-radius:12px;background:#fff;color:var(--brown)}
+input[type=text]:focus{outline:3px solid var(--mark);border-color:var(--pink)}
+.field{margin-bottom:20px}
+.count{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--paper);border-radius:16px;padding:14px 10px;font-size:24px;color:var(--pine)}
+.count .me{padding:6px 14px;background:var(--sage);border-radius:999px;font-size:20px}
+.count button{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--pine);color:#fff;font:inherit;font-size:28px;line-height:1;cursor:pointer}
+.count button:disabled{opacity:.3}
+.count button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.count output{min-width:2.2em;text-align:center;font-size:36px;color:var(--red)}
+.sum{margin:8px 0 0;text-align:center;color:var(--mute);font-size:16px}
+.send{display:block;width:100%;margin-top:22px;padding:15px;border:0;border-radius:14px;background:var(--red);color:#fff;font:inherit;font-size:21px;cursor:pointer;box-shadow:0 4px 0 #5e0f13}
+.send:active{transform:translateY(2px);box-shadow:0 2px 0 #5e0f13}
+.send:disabled{opacity:.6}
+.err{color:var(--red);text-align:center;margin:10px 0 0;font-size:16px}
+.done{text-align:center}
+.done .big{font-size:clamp(26px,7vw,32px);color:var(--pine);margin:6px 0 4px}
+.done .big b{color:var(--red);font-weight:400}
+.again{margin-top:16px;background:none;border:0;color:var(--mute);font:inherit;font-size:16px;text-decoration:underline;cursor:pointer;padding:10px}
+.total{margin:18px auto 0;width:max-content;max-width:100%;padding:8px 18px;background:var(--paper-l);border-radius:999px;color:var(--ink);font-size:17px;box-shadow:0 3px 0 var(--sage-d)}
+.total b{color:var(--red);font-weight:400;font-size:22px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media(prefers-reduced-motion:no-preference){.done{animation:pop .35s ease-out}@keyframes pop{from{transform:scale(.95);opacity:0}}}
+</style>
+</head>
+<body>
+<main>
+  <span class="tag">청년부 친구 초청</span>
+  <div class="card">
+    <h1>예수님 <b>생일카페</b><br>같이 갈 사람?</h1>
+    <p class="when"><span style="white-space:nowrap">12월 24일(목) 오후 7:30–9:30</span> · <span style="white-space:nowrap">성서교회 1층 카페</span></p>
+
+    <form id="f" novalidate>
+      <div class="field">
+        <label for="name">내 이름</label>
+        <input type="text" id="name" name="name" maxlength="20" autocomplete="name" placeholder="홍길동">
+      </div>
+      <div class="field">
+        <label>같이 오는 친구</label>
+        <div class="count">
+          <span class="me">나</span>+
+          <button type="button" id="minus" aria-label="한 명 빼기">−</button>
+          <output id="n" aria-live="polite">0</output>
+          <button type="button" id="plus" aria-label="한 명 더하기">+</button>
+          명
+        </div>
+        <p class="sum" id="sum">나 혼자 와요</p>
+      </div>
+      <div class="field">
+        <label for="msg">친구 이름 <span style="color:var(--mute);font-size:15px">(몰라도 괜찮아요)</span></label>
+        <input type="text" id="msg" name="msg" maxlength="100" placeholder="김친구, 이친구">
+      </div>
+      <div class="hp" aria-hidden="true"><input type="text" id="hp" name="hp" tabindex="-1" autocomplete="off"></div>
+      <button class="send" id="go" type="submit">보내기</button>
+      <p class="err" id="err" hidden></p>
+    </form>
+
+    <div class="done" id="done" hidden>
+      <p style="font-size:42px;margin:0">🎂</p>
+      <p class="big" id="doneTxt"></p>
+      <p style="color:var(--mute);margin:0">24일에 만나요!</p>
+      <button class="again" id="again" type="button">인원 바꾸기</button>
+    </div>
+  </div>
+  <p class="total" id="total" hidden>지금까지 <b id="tN">0</b>명이 와요</p>
+</main>
+
+<script>
+{
+const API = "https://script.google.com/macros/s/AKfycby_HBAZBaW8zjiR0j6LqlBnzbOIM8Xub4qk5BwNhVS7b4ppqhTr3eFBSybOPQyVvjIK/exec"; // 교회 시트 '청년부 초청' 탭 (type youth, GET ?y=1)
+const $ = id => document.getElementById(id);
+let n = 0;
+const KEY = "youthRsvp1221";
+const draw = () => {
+  $("n").textContent = n;
+  $("minus").disabled = n <= 0;
+  $("plus").disabled = n >= 30;
+  $("sum").textContent = n ? `모두 ${n + 1}명이 와요` : "나 혼자 와요";
+};
+const showTotal = r => { if (r && r.youth && r.people > 0) { $("tN").textContent = r.people; $("total").hidden = false; } };
+$("minus").addEventListener("click", () => { n = Math.max(0, n - 1); draw(); });
+$("plus").addEventListener("click", () => { n = Math.min(30, n + 1); draw(); });
+
+const showDone = (name, f) => {
+  $("doneTxt").innerHTML = "";
+  const t = $("doneTxt");
+  t.append(name + " ");
+  if (f) { t.append("+ " + f + "명, "); }
+  const b = document.createElement("b"); b.textContent = "모두 " + (f + 1) + "명"; t.append(b);
+  $("f").hidden = true; $("done").hidden = false;
+};
+
+try {
+  const s = JSON.parse(localStorage.getItem(KEY) || "null");
+  if (s && s.name) { $("name").value = s.name; $("msg").value = s.msg || ""; n = s.f | 0; showDone(s.name, n); }
+} catch (e) {}
+draw();
+
+fetch(API + "?y=1").then(r => r.json()).then(showTotal).catch(() => {});
+
+$("again").addEventListener("click", () => { $("done").hidden = true; $("f").hidden = false; $("name").focus(); });
+
+$("f").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("name").value.trim();
+  $("err").hidden = true;
+  if (!name) { $("err").textContent = "이름을 적어 주세요."; $("err").hidden = false; $("name").focus(); return; }
+  const go = $("go"); go.disabled = true; go.textContent = "보내는 중…";
+  const body = { type: "youth", name, friends: n, msg: $("msg").value.trim(), hp: $("hp").value };
+  fetch(API, { method: "POST", body: JSON.stringify(body) })
+    .then(r => r.json())
+    .then(r => {
+      if (!r.ok) throw new Error(r.error || "실패");
+      try { localStorage.setItem(KEY, JSON.stringify({ name, f: n, msg: body.msg })); } catch (e) {}
+      showDone(name, n); showTotal(r);
+    })
+    .catch(() => { $("err").textContent = "안 보내졌어요. 잠시 뒤 다시 보내 주세요."; $("err").hidden = false; })
+    .finally(() => { go.disabled = false; go.textContent = "보내기"; });
+});
+}
+</script>
+</body>
+</html>
