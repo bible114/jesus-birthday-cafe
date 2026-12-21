@@ -645,7 +645,7 @@ a.game .lock{background:var(--red-l);color:#fff}
    (글자를 새로 넣으면 글꼴을 다시 줄여야 함: ../QR페이지_만들기/만들기.sh)
    게임이 열리면: const GAME = { title:"생일 미니게임", desc:"청년부가 만든 게임", url:"games/" };
 */
-const GAME     = null;
+const GAME     = { title:"생일 미니게임", desc:"청년부가 만든 게임", url:"game/" }; // /game/ = 게임으로 넘기는 고정 주소(A5 QR). 게임 링크가 바뀌면 game/index.html만 고침
 const API      = "https://script.google.com/macros/s/AKfycby_HBAZBaW8zjiR0j6LqlBnzbOIM8Xub4qk5BwNhVS7b4ppqhTr3eFBSybOPQyVvjIK/exec"; // 교회 시트 '예수님 생일카페 방명록·참석'
 const YT_ID    = "rqvHC9UNFcQ";                                  // 본 영상: 성서교회 유튜브(11/29 오전 11시 공개 예약)
 const YT_OPEN  = new Date("2026-11-29T11:00:00+09:00");          // 이때부터 유튜브로 재생, 그 전엔 페이지 안 영상(비공개라 유튜브로는 안 나옴)
